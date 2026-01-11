@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta name="description" content="True Style Tattoo — Reservas, diseños y abonos." />
+  <title>True Style Tattoo — Citas</title>
+
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#12121a;
+      --muted:#a7a7b4;
+      --text:#f2f2f6;
+      --line:#222233;
+      --accent:#7c5cff;
+      --accent2:#00e5ff;
+      --good:#33d17a;
+      --warn:#ffb300;
+      --bad:#ff4d6d;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 12px;
+      --pad: 16px;
+      --max: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-synthesis-weight: none;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 20% 10%, rgba(124,92,255,.18), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 15%, rgba(0,229,255,.12), transparent 60%),
+                  linear-gradient(180deg, #07070b 0%, #0b0b0f 40%, #090915 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px 16px 40px;}
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      padding:14px 0 6px;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(0,229,255,.9));
+      box-shadow: 0 0 0 6px rgba(124,92,255,.08), 0 0 40px rgba(0,229,255,.15);
+      position:relative; overflow:hidden;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 45%);
+      transform: rotate(18deg);
+    }
+    .title h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .title p{margin:2px 0 0; color:var(--muted); font-size:13px}
+
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:10px 12px;
+      border-radius: 999px;
+      display:flex; gap:10px; align-items:center;
+      box-shadow: var(--shadow);
+      flex-wrap:wrap;
+    }
+    .pill b{font-size:13px}
+    .pill span{font-size:12px; color:var(--muted)}
+    .sep{width:1px;height:26px;background:rgba(255,255,255,.08)}
+    .btn-mini{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      font-weight:650; cursor:pointer;
+    }
+    .btn-mini:hover{border-color: rgba(0,229,255,.35)}
+    .tabs{
+      margin-top:14px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .tab{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:650;
+    }
+    .tab.active{
+      border-color: rgba(0,229,255,.45);
+      box-shadow: 0 0 0 4px rgba(0,229,255,.10);
+      background: rgba(0,229,255,.08);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding: 16px 16px 12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .card .hd h2{margin:0; font-size:16px}
+    .card .hd p{margin:4px 0 0; color:var(--muted); font-size:12.5px}
+    .card .bd{padding:16px}
+    .badge{
+      font-size:12px; padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(124,92,255,.35);
+      background: rgba(124,92,255,.10);
+      color: #ddd6ff;
+      white-space:nowrap;
+    }
+
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+    @media (max-width: 560px){ .row{grid-template-columns:1fr;} }
+
+    label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px;}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(0,229,255,.45);
+      box-shadow: 0 0 0 4px rgba(0,229,255,.10);
+    }
+    textarea{min-height:96px; resize:vertical}
+
+    .hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.35}
+    .small{font-size:12px; color:var(--muted)}
+    .hr{height:1px; background: rgba(255,255,255,.06); margin:14px 0}
+    .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    button{
+      border:0;
+      border-radius: 14px;
+      padding:12px 14px;
+      cursor:pointer;
+      font-weight:650;
+    }
+    .primary{
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(0,229,255,1));
+      color:#0b0b0f;
+      box-shadow: 0 10px 22px rgba(124,92,255,.18), 0 10px 22px rgba(0,229,255,.10);
+    }
+    .ghost{
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .danger{
+      background: rgba(255,77,109,.12);
+      color:#ffdbe2;
+      border:1px solid rgba(255,77,109,.35);
+    }
+    .primary:active, .ghost:active, .danger:active{transform: translateY(1px);}
+
+    .note{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px dashed rgba(255,179,0,.35);
+      background: rgba(255,179,0,.08);
+      color:#ffe7b2;
+      font-size:12.5px;
+      line-height:1.35;
+    }
+    .ok{
+      border:1px dashed rgba(51,209,122,.35);
+      background: rgba(51,209,122,.10);
+      color:#d7ffea;
+    }
+    .mono{
+      font-family:var(--mono);
+      font-size:12px;
+      white-space:pre-wrap;
+      word-break:break-word;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.08);
+      padding:12px;
+      border-radius: 12px;
+    }
+
+    .appt{
+      padding:12px; border-radius: 14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.18);
+      margin-bottom:10px;
+    }
+    .appt .t{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;}
+    .appt b{font-size:13px}
+    .appt .meta{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.35}
+    .appt .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+    .tag{
+      font-size:11px;
+      padding:6px 8px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: #e8e8f2;
+    }
+    .tag.good{border-color: rgba(51,209,122,.35); background: rgba(51,209,122,.10)}
+    .tag.warn{border-color: rgba(255,179,0,.35); background: rgba(255,179,0,.10)}
+    .tag.bad{border-color: rgba(255,77,109,.35); background: rgba(255,77,109,.10)}
+
+    .inline-actions{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .btn-sm{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+    }
+    .btn-sm.good{border-color: rgba(51,209,122,.35); background: rgba(51,209,122,.10)}
+    .btn-sm.bad{border-color: rgba(255,77,109,.35); background: rgba(255,77,109,.12)}
+    .btn-sm:hover{border-color: rgba(0,229,255,.35)}
+    footer{color:var(--muted); font-size:12px; margin-top:18px; text-align:center;}
+
+    /* Services page */
+    .services{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){ .services{grid-template-columns:1fr;} }
+    .svc{
+      padding:14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .svc h3{margin:0; font-size:14px}
+    .svc p{margin:6px 0 0; color:var(--muted); font-size:12.5px; line-height:1.35}
+    .svc .price{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;}
+    .gallery{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    @media (max-width: 560px){ .gallery{grid-template-columns: repeat(2, 1fr);} }
+    .ph{
+      aspect-ratio: 1 / 1;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(80px 80px at 25% 20%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(80px 80px at 75% 30%, rgba(0,229,255,.20), transparent 60%),
+        rgba(255,255,255,.03);
+      display:flex; align-items:center; justify-content:center;
+      color: rgba(242,242,246,.75);
+      font-weight:700;
+      letter-spacing:.3px;
+      font-size:12px;
+      text-align:center;
+      padding:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">
+          <h1>True Style Tattoo</h1>
+          <p>Bridgeport, CT • Artista: Andrew Cruz (RK Tattoo)</p>
+        </div>
+      </div>
+
+      <div class="pill">
+        <div>
+          <b>WhatsApp</b>
+          <div class="small">475 351 6589</div>
+        </div>
+        <div class="sep"></div>
+        <div>
+          <b>Horario</b>
+          <div class="small">Lun–Dom • 10:00am–8:00pm</div>
+        </div>
+        <div class="sep"></div>
+        <a class="btn-mini" id="mapsBtn" href="#" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Navegación">
+      <button class="tab active" data-view="book">Reservar</button>
+      <button class="tab" data-view="services">Servicios</button>
+      <button class="tab" data-view="portfolio">Portafolio</button>
+    </div>
+
+    <!-- VIEW: BOOK -->
+    <div id="view-book" class="grid">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Reservar cita</h2>
+            <p>Completa el formulario y se enviará el resumen directo a WhatsApp.</p>
+          </div>
+          <div class="badge">Desde $120</div>
+        </div>
+
+        <div class="bd">
+          <div class="note">
+            <b>Importante:</b> El abono es <b>NO reembolsable</b>. La duración de la sesión depende del diseño y del valor.
+          </div>
+
+          <div class="hr"></div>
+
+          <form id="form">
+            <div class="row">
+              <div>
+                <label>Nombre completo</label>
+                <input id="name" autocomplete="name" placeholder="Ej: María Pérez" required />
+              </div>
+              <div>
+                <label>Teléfono</label>
+                <input id="phone" inputmode="tel" placeholder="Ej: (203) 555-1234" required />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label>Fecha preferida</label>
+                <input id="date" type="date" required />
+                <div class="hint">Solo fechas futuras.</div>
+              </div>
+              <div>
+                <label>Hora preferida</label>
+                <select id="time" required></select>
+                <div class="hint">Disponibles entre 10:00am y 8:00pm.</div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label>Servicio</label>
+                <select id="service" required>
+                  <option value="Tatuaje">Tatuaje</option>
+                  <option value="Cover-up">Cover-up</option>
+                  <option value="Retoque">Retoque</option>
+                  <option value="Piercing">Piercing</option>
+                  <option value="Consulta">Consulta</option>
+                </select>
+              </div>
+              <div>
+                <label>Zona del cuerpo</label>
+                <input id="placement" placeholder="Ej: antebrazo, espalda, pierna..." />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label>Tamaño aproximado</label>
+                <select id="size">
+                  <option value="Pequeño (1–3 in)">Pequeño (1–3 in)</option>
+                  <option value="Mediano (4–7 in)" selected>Mediano (4–7 in)</option>
+                  <option value="Grande (8–12 in)">Grande (8–12 in)</option>
+                  <option value="Muy grande (13+ in)">Muy grande (13+ in)</option>
+                </select>
+              </div>
+              <div>
+                <label>Estilo</label>
+                <select id="style">
+                  <option value="Realismo">Realismo</option>
+                  <option value="Sombras / Black & Grey">Sombras / Black & Grey</option>
+                  <option value="Tradicional">Tradicional</option>
+                  <option value="New School">New School</option>
+                  <option value="Chicano">Chicano</option>
+                  <option value="Fine line">Fine line</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label>Descripción / idea del diseño</label>
+              <textarea id="details" placeholder="Cuéntanos tu idea, referencias, texto, colores, etc."></textarea>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label>Subir diseño (opcional)</label>
+                <input id="design" type="file" accept="image/*" />
+                <div class="hint">Queda guardado en este dispositivo. Para enviarlo, el cliente puede adjuntarlo en WhatsApp.</div>
+              </div>
+              <div>
+                <label>Abono (método)</label>
+                <select id="deposit">
+                  <option value="Coordinar por WhatsApp" selected>Coordinar por WhatsApp</option>
+                  <option value="Zelle">Zelle</option>
+                  <option value="Cash App">Cash App</option>
+                  <option value="Venmo">Venmo</option>
+                  <option value="Efectivo en el local">Efectivo en el local</option>
+                </select>
+                <div class="hint">El abono es NO reembolsable.</div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label>Comprobante de abono (opcional)</label>
+                <input id="receipt" type="file" accept="image/*" />
+              </div>
+              <div>
+                <label>Estimado</label>
+                <input id="estimate" readonly />
+                <div class="hint" id="estimateHint"></div>
+              </div>
+            </div>
+
+            <div class="btns">
+              <button type="submit" class="primary">Enviar a WhatsApp</button>
+              <button type="button" class="ghost" id="saveBtn">Guardar sin enviar</button>
+              <button type="button" class="ghost" id="exportBtn">Exportar reservas (JSON)</button>
+              <button type="button" class="danger" id="clearBtn">Borrar todo</button>
+            </div>
+
+            <div class="hint" style="margin-top:10px">
+              Si la fecha/hora ya está ocupada (pendiente o confirmada), la app te avisa y no deja duplicar.
+            </div>
+          </form>
+
+          <div class="hr"></div>
+          <div class="note ok" id="status" style="display:none"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <div>
+            <h2>Reservas guardadas</h2>
+            <p>Pendiente / Confirmada / Cancelada. Quedan en este dispositivo.</p>
+          </div>
+          <div class="badge" id="countBadge">0</div>
+        </div>
+        <div class="bd">
+          <div id="list"></div>
+          <div class="hint">
+            Consejo: confirma una reserva cuando recibas el abono o cuando cuadren por WhatsApp.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIEW: SERVICES -->
+    <div id="view-services" style="display:none; margin-top:16px;">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Servicios</h2>
+            <p>Precios base y lo que incluye. El valor final se confirma según el diseño y el tiempo.</p>
+          </div>
+          <div class="badge">Desde $120</div>
+        </div>
+        <div class="bd">
+          <div class="services" id="servicesGrid"></div>
+          <div class="hr"></div>
+          <div class="note">
+            <b>Reglas:</b> Abono <b>NO reembolsable</b>. Duración y valor dependen del diseño y del detalle.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: PORTFOLIO -->
+    <div id="view-portfolio" style="display:none; margin-top:16px;">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Portafolio</h2>
+            <p>Sube tus fotos aquí reemplazando los cuadros por imágenes (te digo cómo abajo).</p>
+          </div>
+          <div class="badge">New School • Realismo • Black & Grey</div>
+        </div>
+        <div class="bd">
+          <div class="gallery" id="gallery"></div>
+          <div class="hint" style="margin-top:12px">
+            Para poner tus fotos: cuando quieras, me mandas 6–12 imágenes y yo te devuelvo el archivo ya con el portafolio real.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © <span id="year"></span> True Style Tattoo • Bridgeport, CT • WhatsApp 475 351 6589
+    </footer>
+  </div>
+
+<script>
+(() => {
+  const BUSINESS = {
+    name: "True Style Tattoo",
+    city: "Bridgeport, CT",
+    whatsapp: "4753516589",
+    artist: "Andrew Cruz (RK Tattoo)",
+    hours: "Lun–Dom 10:00am–8:00pm",
+    rules: "El abono es NO reembolsable. La duración de la sesión depende del diseño y del valor.",
+    baseFrom: 120,
+    // Puedes cambiar esto cuando quieras por tu link exacto de Google Maps del local.
+    // Por ahora abre búsqueda “True Style Tattoo Bridgeport CT”.
+    mapsQueryUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("True Style Tattoo Bridgeport CT")
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  $("year").textContent = new Date().getFullYear();
+  $("mapsBtn").href = BUSINESS.mapsQueryUrl;
+
+  // Tabs (views)
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  const views = {
+    book: $("view-book"),
+    services: $("view-services"),
+    portfolio: $("view-portfolio")
+  };
+  function setView(v){
+    Object.keys(views).forEach(k => views[k].style.display = (k===v ? "" : "none"));
+    tabs.forEach(t => t.classList.toggle("active", t.getAttribute("data-view")===v));
+  }
+  tabs.forEach(t => t.addEventListener("click", () => setView(t.getAttribute("data-view"))));
+
+  // FORM refs
+  const form = $("form");
+  const nameEl = $("name");
+  const phoneEl = $("phone");
+  const dateEl = $("date");
+  const timeEl = $("time");
+  const serviceEl = $("service");
+  const placementEl = $("placement");
+  const sizeEl = $("size");
+  const styleEl = $("style");
+  const detailsEl = $("details");
+  const designEl = $("design");
+  const depositEl = $("deposit");
+  const receiptEl = $("receipt");
+  const estimateEl = $("estimate");
+  const estimateHint = $("estimateHint");
+  const statusEl = $("status");
+  const listEl = $("list");
+  const countBadge = $("countBadge");
+
+  // Date min = tomorrow
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth()+1).padStart(2,"0");
+  const dd = String(today.getDate()+1).padStart(2,"0");
+  dateEl.min = ${yyyy}-${mm}-${dd};
+
+  // time options 10:00 to 20:00 every 30 min
+  const times = [];
+  for (let h=10; h<=20; h++){
+    for (let m of [0,30]){
+      if (h===20 && m===30) continue;
+      times.push({h,m});
+    }
+  }
+  function fmtTime(h,m){
+    const ampm = h>=12 ? "PM":"AM";
+    const hh12 = ((h+11)%12)+1;
+    const mm2 = String(m).padStart(2,"0");
+    return ${hh12}:${mm2} ${ampm};
+  }
+  times.forEach(t=>{
+    const opt = document.createElement("option");
+    opt.value = fmtTime(t.h,t.m);
+    opt.textContent = fmtTime(t.h,t.m);
+    timeEl.appendChild(opt);
+  });
+
+  // storage
+  const KEY = "tst_appointments_v2";
+  const readAll = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+    catch { return []; }
+  };
+  const writeAll = (arr) => localStorage.setItem(KEY, JSON.stringify(arr));
+
+  // Services content (editable)
+  const SERVICES = [
+    { title:"Tatuaje", desc:"Diseños personalizados, calidad profesional. Ideal para piezas nuevas.", from:120 },
+    { title:"Cover-up", desc:"Cubrimos tatuajes antiguos con nueva composición y mejor flow.", from:160 },
+    { title:"Black & Grey", desc:"Sombras limpias, contraste y detalles finos.", from:140 },
+    { title:"Realismo", desc:"Retratos y piezas realistas con alto detalle (según tamaño).", from:220 },
+    { title:"Fine line", desc:"Líneas finas, minimalista, elegante.", from:120 },
+    { title:"Piercing", desc:"Servicio rápido y limpio. Valor depende del área.", from:50 },
+    { title:"Retoque", desc:"Mejoramos líneas / color para que se vea como nuevo.", from:80 },
+    { title:"Consulta", desc:"Revisamos idea, tamaño, zona y te damos plan/estimado.", from:0 }
+  ];
+
+  function renderServices(){
+    const grid = $("servicesGrid");
+    grid.innerHTML = "";
+    SERVICES.forEach(s=>{
+      const d = document.createElement("div");
+      d.className = "svc";
+      d.innerHTML = `
+        <h3>${escapeHtml(s.title)}</h3>
+        <p>${escapeHtml(s.desc)}</p>
+        <div class="price">
+          <span class="tag">Desde $${escapeHtml(s.from)}</span>
+          <span class="tag">Bridgeport, CT</span>
+        </div>
+      `;
+      grid.appendChild(d);
+    });
+  }
+  renderServices();
+
+  // portfolio placeholders
+  function renderGallery(){
+    const g = $("gallery");
+    g.innerHTML = "";
+    const labels = [
+      "Realismo\n(antes/después)",
+      "Black & Grey\nsombras",
+      "Tradicional\nclásico",
+      "New School\ncolor",
+      "Chicano\nlettering",
+      "Fine line\nminimal"
+    ];
+    labels.forEach((txt, i)=>{
+      const d = document.createElement("div");
+      d.className = "ph";
+      d.textContent = txt;
+      g.appendChild(d);
+    });
+  }
+  renderGallery();
+
+  // basic estimate logic
+  function calcEstimate(){
+    let min = BUSINESS.baseFrom;
+    let max = BUSINESS.baseFrom + 80;
+
+    const svc = serviceEl.value;
+    const size = sizeEl.value;
+    const style = styleEl.value;
+
+    if (svc === "Piercing"){ min = 50; max = 120; }
+    if (svc === "Retoque"){ min = 80; max = 180; }
+    if (svc === "Consulta"){ min = 0; max = 0; }
+
+    if (size.includes("Pequeño")){ min += 0; max += 40; }
+    if (size.includes("Mediano")){ min += 40; max += 120; }
+    if (size.includes("Grande")){ min += 120; max += 280; }
+    if (size.includes("Muy grande")){ min += 240; max += 520; }
+
+    if (style === "Realismo"){ min += 60; max += 220; }
+    if (style === "Fine line"){ min += 20; max += 90; }
+    if (style === "Chicano"){ min += 30; max += 140; }
+
+    min = Math.max(0, Math.round(min/10)*10);
+    max = Math.max(min, Math.round(max/10)*10);
+
+    if (svc === "Consulta"){
+      estimateEl.value = "Consulta (sin costo aquí)";
+      estimateHint.textContent = "El valor final se confirma en el estudio.";
+      return {min:0,max:0, label: estimateEl.value};
+    }
+
+    estimateEl.value = $${min} – $${max};
+    estimateHint.textContent = "Estimado aproximado. El valor final se confirma según el diseño y el tiempo.";
+    return {min,max, label: estimateEl.value};
+  }
+
+  ["change","input"].forEach(evt=>{
+    [serviceEl,sizeEl,styleEl].forEach(el=> el.addEventListener(evt, calcEstimate));
+  });
+  calcEstimate();
+
+  function showStatus(msg){
+    statusEl.style.display = "block";
+    statusEl.textContent = msg;
+    setTimeout(()=>{ statusEl.style.display = "none"; }, 4800);
+  }
+
+  function fileToDataURL(file){
+    return new Promise((resolve,reject)=>{
+      if (!file) return resolve(null);
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function makeId(){
+    return Math.random().toString(16).slice(2) + "-" + Date.now().toString(16);
+  }
+
+  function escapeHtml(str){
+    return String(str || "")
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  // --- BLOQUEO DE HORARIOS ---
+  // Regla: Un slot (fecha+hora) se considera ocupado si existe una reserva en estado:
+  // "Pendiente" o "Confirmada". "Cancelada" no bloquea.
+  function isSlotTaken(date, time){
+    const all = readAll();
+    return all.some(a => a.date === date && a.time === time && (a.status === "Pendiente" || a.status === "Confirmada"));
+  }
+
+  function slotErrorIfAny(){
+    if (!dateEl.value || !timeEl.value) return null;
+    if (isSlotTaken(dateEl.value, timeEl.value)){
+      return "Ese horario ya está ocupado (pendiente o confirmada). Elige otra hora.";
+    }
+    return null;
+  }
+
+  // show a quick hint when changing date/time
+  function maybeWarnSlot(){
+    const err = slotErrorIfAny();
+    if (err) showStatus(err);
+  }
+  dateEl.addEventListener("change", maybeWarnSlot);
+  timeEl.addEventListener("change", maybeWarnSlot);
+
+  function buildMessage(a){
+    const lines = [
+      Hola! Quiero reservar una cita en ${BUSINESS.name}.,
+      ``,
+      Nombre: ${a.name},
+      Tel: ${a.phone},
+      Fecha/Hora: ${a.date} • ${a.time},
+      Servicio: ${a.service},
+      a.placement ? Zona: ${a.placement} : null,
+      Tamaño: ${a.size},
+      Estilo: ${a.style},
+      a.details ? Idea: ${a.details} : null,
+      a.estimateLabel ? Estimado: ${a.estimateLabel} : null,
+      Abono: ${a.deposit},
+      Estado: ${a.status},
+      ``,
+      Reglas: ${BUSINESS.rules},
+      ``,
+      Enviado desde la app (PWA) de ${BUSINESS.name}.
+    ].filter(Boolean);
+
+    return lines.join("\n");
+  }
+
+  function openWhatsApp(a){
+    const msg = buildMessage(a);
+    const url = https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(msg)};
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function validateBasics(){
+    if (!nameEl.value.trim()) return "Escribe el nombre.";
+    if (!phoneEl.value.trim()) return "Escribe el teléfono.";
+    if (!dateEl.value) return "Selecciona una fecha.";
+    if (!timeEl.value) return "Selecciona una hora.";
+    const slotErr = slotErrorIfAny();
+    if (slotErr) return slotErr;
+    return null;
+  }
+
+  async function makeAppointmentFromForm(){
+    const estimate = calcEstimate();
+    const designFile = designEl.files && designEl.files[0] ? designEl.files[0] : null;
+    const receiptFile = receiptEl.files && receiptEl.files[0] ? receiptEl.files[0] : null;
+
+    const designDataUrl = await fileToDataURL(designFile);
+    const receiptDataUrl = await fileToDataURL(receiptFile);
+
+    return {
+      id: makeId(),
+      createdAt: new Date().toISOString(),
+      status: "Pendiente",
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      date: dateEl.value,
+      time: timeEl.value,
+      service: serviceEl.value,
+      placement: placementEl.value.trim(),
+      size: sizeEl.value,
+      style: styleEl.value,
+      details: detailsEl.value.trim(),
+      deposit: depositEl.value,
+      estimateLabel: estimate.label || "",
+      designDataUrl,
+      receiptDataUrl
+    };
+  }
+
+  async function saveAppointment(showMsg=true){
+    const err = validateBasics();
+    if (err){ showStatus(err); return null; }
+
+    const appt = await makeAppointmentFromForm();
+    const all = readAll();
+    all.push(appt);
+    writeAll(all);
+    render();
+    if (showMsg) showStatus("Reserva guardada en el dispositivo.");
+    return appt;
+  }
+
+  // --- LIST RENDER with STATUS actions ---
+  function statusTagClass(status){
+    if (status === "Confirmada") return "good";
+    if (status === "Pendiente") return "warn";
+    return "bad";
+  }
+
+  function updateStatus(id, newStatus){
+    const all = readAll();
+    const idx = all.findIndex(x=>x.id===id);
+    if (idx < 0) return;
+    all[idx].status = newStatus;
+    writeAll(all);
+    render();
+    showStatus(Estado actualizado: ${newStatus});
+  }
+
+  function render(){
+    const appts = readAll();
+    countBadge.textContent = appts.length;
+
+    if (!appts.length){
+      listEl.innerHTML = <div class="hint">Aún no hay reservas guardadas.</div>;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    appts.slice().reverse().forEach(a=>{
+      const div = document.createElement("div");
+      div.className = "appt";
+      div.innerHTML = `
+        <div class="t">
+          <div>
+            <b>${escapeHtml(a.name)} — ${escapeHtml(a.date)} • ${escapeHtml(a.time)}</b>
+            <div class="meta">${escapeHtml(a.service)} • ${escapeHtml(a.size)} • ${escapeHtml(a.style)}</div>
+            <div class="meta">Tel: ${escapeHtml(a.phone)}${a.placement ? " • Zona: " + escapeHtml(a.placement) : ""}</div>
+            <div class="meta">${a.estimateLabel ? "Estimado: " + escapeHtml(a.estimateLabel) : ""}</div>
+            <div class="tags">
+              <span class="tag ${statusTagClass(a.status)}">Estado: ${escapeHtml(a.status)}</span>
+              <span class="tag">Abono: ${escapeHtml(a.deposit)}</span>
+              ${a.designDataUrl ? <span class="tag">Diseño adjunto</span> : ``}
+              ${a.receiptDataUrl ? <span class="tag">Comprobante</span> : ``}
+            </div>
+            ${a.details ? <div class="meta" style="margin-top:8px">Idea: ${escapeHtml(a.details)}</div> : ``}
+          </div>
+
+          <div class="inline-actions">
+            <button class="btn-sm" data-act="wa" data-id="${a.id}">WhatsApp</button>
+            <button class="btn-sm good" data-act="confirm" data-id="${a.id}">Confirmar</button>
+            <button class="btn-sm bad" data-act="cancel" data-id="${a.id}">Cancelar</button>
+            <button class="btn-sm bad" data-act="del" data-id="${a.id}">Eliminar</button>
+          </div>
+        </div>
+      `;
+      listEl.appendChild(div);
+    });
+
+    listEl.querySelectorAll("button").forEach(btn=>{
+      btn.addEventListener("click", (e)=>{
+        const id = e.currentTarget.getAttribute("data-id");
+        const act = e.currentTarget.getAttribute("data-act");
+        const appts2 = readAll();
+        const item = appts2.find(x=>x.id===id);
+        if (!item) return;
+
+        if (act==="del"){
+          const next = appts2.filter(x=>x.id!==id);
+          writeAll(next);
+          render();
+          showStatus("Reserva eliminada.");
+        }
+        if (act==="wa"){
+          openWhatsApp(item);
+        }
+        if (act==="confirm"){
+          updateStatus(id, "Confirmada");
+        }
+        if (act==="cancel"){
+          updateStatus(id, "Cancelada");
+        }
+      });
+    });
+  }
+
+  // form actions
+  form.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const appt = await saveAppointment(false);
+    if (!appt) return;
+    openWhatsApp(appt);
+    showStatus("Abriendo WhatsApp con el mensaje listo…");
+    form.reset();
+    calcEstimate();
+  });
+
+  $("saveBtn").addEventListener("click", async ()=>{
+    const appt = await saveAppointment(true);
+    if (appt){
+      form.reset();
+      calcEstimate();
+    }
+  });
+
+  $("exportBtn").addEventListener("click", ()=>{
+    const data = readAll();
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "true-style-tattoo-reservas.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showStatus("Exportado como JSON.");
+  });
+
+  $("clearBtn").addEventListener("click", ()=>{
+    localStorage.removeItem(KEY);
+    render();
+    showStatus("Datos borrados del dispositivo.");
+  });
+
+  render();
+
+  // --- PWA: minimal manifest + service worker (inline via Blob) ---
+  const manifest = {
+    name: "True Style Tattoo",
+    short_name: "TST Citas",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#0b0b0f",
+    theme_color: "#0b0b0f",
+    description: "Reservas y diseños — True Style Tattoo",
+    icons: [
+      { src: makeIconDataUrl(192), sizes:"192x192", type:"image/png" },
+      { src: makeIconDataUrl(512), sizes:"512x512", type:"image/png" }
+    ]
+  };
+
+  const manifestBlob = new Blob([JSON.stringify(manifest)], {type:"application/manifest+json"});
+  const manifestURL = URL.createObjectURL(manifestBlob);
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = manifestURL;
+  document.head.appendChild(link);
+
+  // iOS support
+  const apple1 = document.createElement("meta");
+  apple1.name = "apple-mobile-web-app-capable";
+  apple1.content = "yes";
+  document.head.appendChild(apple1);
+
+  const apple2 = document.createElement("meta");
+  apple2.name = "apple-mobile-web-app-status-bar-style";
+  apple2.content = "black-translucent";
+  document.head.appendChild(apple2);
+
+  const appleIcon = document.createElement("link");
+  appleIcon.rel = "apple-touch-icon";
+  appleIcon.href = makeIconDataUrl(180);
+  document.head.appendChild(appleIcon);
+
+  if ("serviceWorker" in navigator){
+    const swCode = `
+      const CACHE = "tst-cache-v2";
+      const ASSETS = [ self.location.origin + self.location.pathname ];
+      self.addEventListener("install", (e)=>{
+        e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", (e)=>{ e.waitUntil(self.clients.claim()); });
+      self.addEventListener("fetch", (e)=>{
+        e.respondWith(
+          caches.match(e.request).then((r)=> r || fetch(e.request).catch(()=>caches.match(ASSETS[0])))
+        );
+      });
+    `;
+    const swBlob = new Blob([swCode], {type:"text/javascript"});
+    const swURL = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swURL).catch(()=>{});
+  }
+
+  function makeIconDataUrl(size){
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0,0,size,size);
+    g.addColorStop(0, "#7c5cff");
+    g.addColorStop(1, "#00e5ff");
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,size,size);
+
+    const rg = ctx.createRadialGradient(size*0.35,size*0.30, 0, size*0.35,size*0.30, size*0.75);
+    rg.addColorStop(0, "rgba(255,255,255,.35)");
+    rg.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0,0,size,size);
+
+    ctx.fillStyle = "rgba(11,11,15,.92)";
+    ctx.font = bold ${Math.floor(size*0.38)}px system-ui, -apple-system, Segoe UI, Roboto;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("TS", size/2, size/2);
+
+    return c.toDataURL("image/png");
+  }
+
+})();
+</script>
+</body>
+</html>
